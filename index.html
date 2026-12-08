@@ -1,7 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우화 · 삐약단 · 보라 길드 결과</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"></head><body>
+<html lang="ko"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우화 · 삐약단 · 보라 길드 결과</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"></head><body>
 <style>
-:root{--bg:#f5efe3;--card:#fffbf3;--ink:#3a2f25;--mute:#76685a;--line:#e2d6c2;--soft:#efe5d3;--up:#2f8f5b;--dn:#c2473a}
+:root{--bg:#f5efe3;--card:#fffbf3;--ink:#3a2f25;--mute:#76685a;--line:#e2d6c2;--soft:#efe5d3;--up:#2f8f5b;--dn:#c2473a;--in:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#111112;--card:#1c1c1e;--ink:#ededed;--mute:#a4a4aa;--line:#36363a;--soft:#2a2a2d;--up:#5cc58a;--dn:#ef6b5e;--in:#252528;color-scheme:dark}
+body{position:relative}
+.thmset{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.thmset button{width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--mute);cursor:pointer}
+.thmset button[data-t=light][aria-pressed=true]{background:#e0a23a;color:#fff}.thmset button[data-t=dark][aria-pressed=true]{background:#3b3b44;color:#f3e7a6}
+.gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
+:root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
+.charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
+.gsum{display:grid;gap:10px}.gr{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:8px 10px;background:var(--bg)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.gh b{font-size:16px}.gh span{color:var(--mute);font-size:13px}
+.gc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gc>div{background:var(--card);border-radius:8px;padding:6px 8px;text-align:center}
+.gc small{display:block;color:var(--mute);font-size:11px}.gc strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gc em{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere;word-break:keep-all}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .hero{height:clamp(150px,34vw,300px);background:var(--bg) center 40%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
@@ -22,18 +34,19 @@ td small{display:block;color:var(--mute);font-size:12px}
 .charts svg{width:100%;height:auto;display:block}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 .flow p{margin:4px 0}.flow b{display:inline-block;min-width:74px;font-size:13px;color:#fff;border-radius:10px;padding:1px 8px;margin-right:6px;text-align:center}
-input[type=search]{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px}
+input[type=search]{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink);margin-bottom:10px}
 tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;color:var(--ink)}
 .medal{font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;background:#e2b23a;color:#3a2f25}
 @media(max-width:600px){th,td{padding:7px 3px;font-size:13px}.hide-m{display:none}}
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:20px}.gs th,.gs td{white-space:nowrap}.load{padding:60px 0;text-align:center;color:var(--mute)}
 </style>
+<div class="thmset" role="group" aria-label="화면 색"><button type="button" data-t="light" aria-label="베이지 화면" title="베이지"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button type="button" data-t="dark" aria-label="블랙 화면" title="블랙"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button></div>
 <div class="hero" id="hero"></div>
 <p class="load" id="msg">결과를 불러오는 중…</p>
 <div class="wrap" id="app" hidden>
   <h1 id="ttl"></h1><p class="sub" id="sub"></p>
   <div class="seg" id="gsel"></div>
-  <div class="card"><h2>길드별 이번 주</h2><div style="overflow-x:auto"><table class="gs"><thead><tr><th>길드</th><th class="num">참여</th><th class="num">토벌전 합계</th><th class="num">대항전 합계</th><th class="num">토벌 순위</th><th class="num">대항 순위</th><th class="num">수련 순위</th></tr></thead><tbody id="gsum"></tbody></table></div></div>
+  <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
   <div class="charts" id="charts"></div>
   <div class="card flow" id="flow"></div>
   <div class="card"><h2>개인 점수</h2>
@@ -58,19 +71,20 @@ function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals
   var lo=Math.max(1,Math.min.apply(0,vals)),hi=Math.max.apply(0,vals),pd=Math.max(1,Math.ceil((hi-lo)*.15)),y0=Math.max(1,lo-pd),y1=hi+pd,n=c.labels.length;
   function X(i){return n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R)}function Y(v){return T+(v-y0)/((y1-y0)||1)*(H-T-B)}
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ttl+'">';
-  for(var k=0;k<=3;k++){var v=Math.round(y0+(y1-y0)*k/3),y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e2d6c2" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y+4)+'" font-size="10" fill="#76685a" text-anchor="end">'+v+'위</text>'}
-  c.labels.forEach(function(l,i){var p=l.split(' ');s+='<text x="'+X(i)+'" y="'+(H-20)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[0])+'</text><text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[1]||'')+'</text>'});
+  for(var k=0;k<=3;k++){var v=Math.round(y0+(y1-y0)*k/3),y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="gl" stroke="#e2d6c2" stroke-dasharray="3 4"/><text class="ax" x="'+(L-6)+'" y="'+(y+4)+'" font-size="10" fill="#76685a" text-anchor="end">'+v+'위</text>'}
+  c.labels.forEach(function(l,i){var p=l.split(' ');s+='<text class="ax" x="'+X(i)+'" y="'+(H-20)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[0])+'</text><text class="ax" x="'+X(i)+'" y="'+(H-8)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[1]||'')+'</text>'});
   D.guilds.forEach(function(g){var col=D.colors[g].bar,pts=(c.series[g]||[]).map(function(v,i){return v?[X(i),Y(v),v]:null}),seg=[];
     function fl(){if(seg.length>1)s+='<polyline points="'+seg.map(function(q){return q[0]+','+q[1]}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.2"/>';seg=[]}
     pts.forEach(function(q){q?seg.push(q):fl()});fl();
-    pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1])s+='<text x="'+q[0]+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" fill="#3a2f25" text-anchor="middle">'+q[2]+'</text>'})});
+    pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1])s+='<text x="'+q[0]+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" class="vl" fill="#3a2f25" text-anchor="middle">'+q[2]+'</text>'})});
   return o+s+'</svg><div class="lg">'+D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
 $('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');
 function render(){
   [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
   [].forEach.call($('ssel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===st.s)});
   var gs=D.gsum.filter(function(r){return st.g==='all'||r.g===st.g});
-  $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<tr style="box-shadow:inset 4px 0 0 '+c.bar+'"><td><b style="color:'+c.text+'">'+esc(r.g)+'</b></td><td class="num">'+r.p+'/'+r.n+'명</td><td class="num">'+esc(r.raidS)+'</td><td class="num">'+esc(r.warS)+'</td><td class="num">'+(r.rk.raid?r.rk.raid+'위':'–')+ch(r.rk.raid,r.pv.raid)+'</td><td class="num">'+(r.rk.war?r.rk.war+'위':'–')+ch(r.rk.war,r.pv.war)+'</td><td class="num">'+(r.rk.train?r.rk.train+'위':'–')+ch(r.rk.train,r.pv.train)+'</td></tr>'}).join('');
+  function rc(lbl,v,pv,sum){return '<div><small>'+lbl+'</small><strong>'+(v?v+'위':'–')+ch(v,pv)+'</strong>'+(sum!=null?'<em>'+esc(sum)+'</em>':'')+'</div>'}
+  $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<div class="gr" style="border-left-color:'+c.bar+'"><div class="gh"><b class="gn" style="--gt:'+c.text+';--gb:'+c.bar+'">'+esc(r.g)+'</b><span>참여 '+r.p+'/'+r.n+'명</span></div><div class="gc">'+rc('토벌전',r.rk.raid,r.pv.raid,r.raidS)+rc('대항전',r.rk.war,r.pv.war,r.warS)+rc('수련장',r.rk.train,r.pv.train,null)+'</div></div>'}).join('');
   var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
   function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
   $('flow').innerHTML='<h2>이번 주 길드원 변동</h2>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
@@ -82,6 +96,8 @@ $('gsel').onclick=function(e){var b=e.target.closest('button');if(b){st.g=b.getA
 $('ssel').onclick=function(e){var b=e.target.closest('button');if(b){st.s=b.getAttribute('data-s');render()}};
 $('q').oninput=function(e){st.q=e.target.value;render()};
 render()}
+(function(){var Rt=document.documentElement,bs=[].slice.call(document.querySelectorAll('.thmset button'));function paint(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===Rt.dataset.theme))})}paint();
+bs.forEach(function(b){b.onclick=function(){Rt.dataset.theme=b.getAttribute('data-t');try{localStorage.setItem('theme',Rt.dataset.theme)}catch(e){}paint()}})})();
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(run).catch(function(){document.getElementById('msg').textContent='결과를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'});
 </script>
 
