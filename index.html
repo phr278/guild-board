@@ -16,6 +16,8 @@ body{position:relative}
 .mini{margin:6px 0 12px}.mini h4{margin:0 0 2px;font-size:14px}.mini svg{width:100%;height:auto;display:block}.mini .gl{stroke:var(--line)}.mini .ax{fill:var(--mute)}
 .pt{font-weight:700}.pt.up{color:var(--up)}.pt.dn{color:var(--dn)}.mini text.up{fill:var(--up)}.mini text.dn{fill:var(--dn)}
 .ht td,.ht th{font-size:13px}.ht small{display:inline;margin-left:4px;font-size:11px}
+.cmpsel{display:flex;align-items:center;gap:8px;margin:0 0 12px}.cmpsel span{font-size:13px;color:var(--mute);white-space:nowrap}.cmpsel select{flex:1;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink)}
+.cmpt{margin-bottom:8px}.cmpt th{color:var(--ink);font-size:13px;font-weight:700}.cmpt td{vertical-align:top}.cmpt td.win{font-weight:800}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
 .charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -58,7 +60,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
   <div class="charts" id="charts"></div>
   <div class="card flow" id="flow"></div>
-  <div class="card"><h2>개인 점수</h2><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프를 볼 수 있어요.</p>
+  <div class="card"><h2>개인 점수</h2><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
     <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
     <input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색">
     <table><thead><tr><th class="num">#</th><th>길드원</th><th class="num hide-m">전투력</th><th class="num">토벌전</th><th class="num">대항전</th><th class="num">훈장</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -108,27 +110,53 @@ function pct(c,p){if(c==null||p==null||!p)return null;return (c-p)/p*100}
 function pf(v){if(v==null)return '';return (v>0?'+':'')+(Math.abs(v)>=100?Math.round(v):v.toFixed(1))+'%'}
 function pcl(v){return v==null||Math.abs(v)<0.05?'':v>0?'up':'dn'}
 function prevIdx(a,i){for(var j=i-1;j>=0;j--)if(a[j]!=null)return j;return -1}
-function mini(ttl,a,col){var W=320,H=150,L=12,R2=12,T=22,B=34,n=a.length,v=a.filter(function(x){return x!=null});
+var CA='#c9733d',CB='#4f86c6';
+function mini(ttl,a,col,b,bn,an){var W=320,H=150,L=12,R2=12,T=22,B=34,n=a.length,v=a.concat(b||[]).filter(function(x){return x!=null});
   if(!v.length)return '<div class="mini"><h4>'+ttl+'</h4><p class="sub">기록이 없어요.</p></div>';
   var lo=Math.min.apply(0,v),hi=Math.max.apply(0,v),pd=(hi-lo)*.15||hi*.1||1,y0=lo-pd,y1=hi+pd;
   function X(i){return n<2?W/2:L+14+i/(n-1)*(W-L-R2-28)}function Y(x){return T+(y1-x)/((y1-y0)||1)*(H-T-B)}
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ttl+' 주차별 점수">';
   s+='<line class="gl" x1="'+L+'" x2="'+(W-R2)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#e2d6c2"/>';
   D.hw.forEach(function(l,i){var p=l.split(' ');if(n>8&&i%2&&i!==n-1)return;s+='<text class="ax" x="'+X(i)+'" y="'+(H-20)+'" font-size="9" text-anchor="middle" fill="#76685a">'+esc(p[0])+'</text><text class="ax" x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="#76685a">'+esc(p[1]||'')+'</text>'});
-  var pts=a.map(function(x,i){return x==null?null:[X(i),Y(x)]}).filter(Boolean);
-  if(pts.length>1)s+='<polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
-  a.forEach(function(x,i){if(x==null)return;s+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="3.8" fill="'+col+'"/>';var j=prevIdx(a,i);if(j<0)return;var g=pct(x,a[j]);if(g==null)return;
-    s+='<text class="'+pcl(g)+'" x="'+X(i)+'" y="'+(Y(x)-8)+'" font-size="9.5" font-weight="700" text-anchor="middle" fill="#76685a">'+pf(g)+'</text>'});
-  return '<div class="mini"><h4>'+ttl+'</h4>'+s+'</svg></div>'}
+  function line(arr,c,dash,lab){var pts=arr.map(function(x,i){return x==null?null:[X(i),Y(x)]}).filter(Boolean);
+    if(pts.length>1)s+='<polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.4"'+(dash?' stroke-dasharray="6 4"':'')+'/>';
+    arr.forEach(function(x,i){if(x==null)return;s+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="3.8" fill="'+c+'"/>';if(!lab)return;var j=prevIdx(arr,i);if(j<0)return;var g=pct(x,arr[j]);if(g==null)return;
+      s+='<text class="'+pcl(g)+'" x="'+X(i)+'" y="'+(Y(x)-8)+'" font-size="9.5" font-weight="700" text-anchor="middle" fill="#76685a">'+pf(g)+'</text>'})}
+  line(a,col,false,!b);if(b)line(b,CB,true,false);
+  var lg=b?'<div class="lg" style="margin-top:2px"><span><i style="background:'+col+'"></i>'+esc(an)+'</span><span><i style="background:'+CB+'"></i>'+esc(bn)+' (점선)</span></div>':'';
+  return '<div class="mini"><h4>'+ttl+'</h4>'+s+'</svg>'+lg+'</div>'}
 function kpi(lbl,a,sa){var i=a.length-1;while(i>=0&&a[i]==null)i--;if(i<0)return '<div><small>'+lbl+'</small><strong>–</strong></div>';
   var j=prevIdx(a,i),f=0;while(f<a.length&&a[f]==null)f++;var g1=j>=0?pct(a[i],a[j]):null,g2=f<i?pct(a[i],a[f]):null;
   return '<div><small>'+lbl+' · '+esc(D.hw[i])+'</small><strong>'+esc(sa[i])+'</strong><em>직전 참여 대비 <span class="pt '+pcl(g1)+'">'+(g1==null?'–':pf(g1))+'</span></em><em>첫 기록('+esc(D.hw[f])+') 대비 <span class="pt '+pcl(g2)+'">'+(g2==null?'–':pf(g2))+'</span></em></div>'}
 function cellH(a,sa,i){if(a[i]==null)return '<span class="sub">–</span>';var j=prevIdx(a,i),g=j>=0?pct(a[i],a[j]):null;return esc(sa[i])+(g==null?'':'<small class="pt '+pcl(g)+'">'+pf(g)+'</small>')}
-function openM(r){var h=r.h;$('dT').innerHTML=esc(r.n)+tag(r.g);
-  var rows='';for(var i=D.hw.length-1;i>=0;i--){if(h.r[i]==null&&h.w[i]==null)continue;rows+='<tr><td>'+esc(D.hw[i])+'</td><td class="num">'+cellH(h.r,h.rs,i)+'</td><td class="num">'+cellH(h.w,h.ws,i)+'</td></tr>'}
-  $('dB').innerHTML='<div class="kp">'+kpi('토벌전',h.r,h.rs)+kpi('대항전',h.w,h.ws)+'</div>'+mini('토벌전 점수',h.r,'#c9733d')+mini('대항전 점수',h.w,'#5c7d93')
-    +'<table class="ht"><thead><tr><th>주차</th><th class="num">토벌전</th><th class="num">대항전</th></tr></thead><tbody>'+rows+'</tbody></table><p class="sub" style="margin-top:8px;font-size:12px">상승률은 바로 전에 참여한 주와 비교한 값이에요. 최근 '+D.hw.length+'주까지 보여요.</p>';
-  $('dlg').hidden=false;document.body.style.overflow='hidden';$('dX').focus()}
+function last(a){for(var i=a.length-1;i>=0;i--)if(a[i]!=null)return i;return -1}
+function avgG(a){var gs=[];a.forEach(function(x,i){var j=prevIdx(a,i);if(x!=null&&j>=0){var g=pct(x,a[j]);if(g!=null)gs.push(g)}});return gs.length?gs.reduce(function(p,c){return p+c},0)/gs.length:null}
+function cmpRow(lbl,A,Bm,k,sk){var ia=last(A.h[k]),ib=last(Bm.h[k]),va=ia>=0?A.h[k][ia]:null,vb=ib>=0?Bm.h[k][ib]:null;
+  var win=va!=null&&vb!=null?(va>vb?'a':vb>va?'b':''):'',ga=avgG(A.h[k]),gb=avgG(Bm.h[k]);
+  function c(v,s2,w,g){return '<td class="num'+(w?' win':'')+'">'+(v==null?'–':esc(s2))+'<small style="display:block">평균 상승 <span class="pt '+pcl(g)+'">'+(g==null?'–':pf(g))+'</span></small></td>'}
+  var diff=va!=null&&vb!=null&&Math.min(va,vb)>0?Math.round(Math.max(va,vb)/Math.min(va,vb)*100-100):null;
+  return '<tr><th>'+lbl+'<small style="display:block;font-weight:400">'+(diff==null?'':'차이 '+diff+'%')+'</small></th>'+c(va,ia>=0?A.h[k+'s'][ia]:'',win==='a',ga)+c(vb,ib>=0?Bm.h[k+'s'][ib]:'',win==='b',gb)+'</tr>'}
+function openM(r,cmp){var h=r.h;$('dT').innerHTML=esc(r.n)+tag(r.g);var B2=cmp!=null?D.rows[cmp]:null;
+  var opts='<option value="">다른 길드원과 비교하기…</option>'+D.rows.map(function(x,i){return x!==r&&x.h?'<option value="'+i+'"'+(i===cmp?' selected':'')+'>'+esc(x.n)+' ('+esc(x.g)+')</option>':''}).join('');
+  var sel='<label class="cmpsel"><span>비교</span><select id="cmpS" aria-label="비교할 길드원">'+opts+'</select></label>';
+  var out;
+  if(B2){var hb=B2.h;
+    var rows=function(k){var t='';for(var i=D.hw.length-1;i>=0;i--){if(h[k][i]==null&&hb[k][i]==null)continue;t+='<tr><td>'+esc(D.hw[i])+'</td><td class="num">'+cellH(h[k],h[k+'s'],i)+'</td><td class="num">'+cellH(hb[k],hb[k+'s'],i)+'</td></tr>'}return t};
+    var th='<thead><tr><th>주차</th><th class="num" style="color:'+CA+'">'+esc(r.n)+'</th><th class="num" style="color:'+CB+'">'+esc(B2.n)+'</th></tr></thead>';
+    out='<table class="ht cmpt"><thead><tr><th></th><th class="num" style="color:'+CA+'">'+esc(r.n)+'</th><th class="num" style="color:'+CB+'">'+esc(B2.n)+'</th></tr></thead><tbody>'
+      +'<tr><th>전투력</th><td class="num">'+esc(r.pS)+'</td><td class="num">'+esc(B2.pS)+'</td></tr>'+cmpRow('토벌전',r,B2,'r')+cmpRow('대항전',r,B2,'w')+'</tbody></table>'
+      +mini('토벌전 점수',h.r,CA,hb.r,B2.n,r.n)+mini('대항전 점수',h.w,CA,hb.w,B2.n,r.n)
+      +'<h4 style="margin:6px 0 2px;font-size:14px">토벌전 주차별</h4><table class="ht">'+th+'<tbody>'+rows('r')+'</tbody></table>'
+      +'<h4 style="margin:14px 0 2px;font-size:14px">대항전 주차별</h4><table class="ht">'+th+'<tbody>'+rows('w')+'</tbody></table>'
+      +'<p class="sub" style="margin-top:8px;font-size:12px">최근 점수 기준으로 더 높은 쪽을 굵게 표시해요. 평균 상승은 주마다 직전 참여 주 대비 상승률을 평균낸 값이에요.</p>';
+  }else{
+    var rows1='';for(var i=D.hw.length-1;i>=0;i--){if(h.r[i]==null&&h.w[i]==null)continue;rows1+='<tr><td>'+esc(D.hw[i])+'</td><td class="num">'+cellH(h.r,h.rs,i)+'</td><td class="num">'+cellH(h.w,h.ws,i)+'</td></tr>'}
+    out='<div class="kp">'+kpi('토벌전',h.r,h.rs)+kpi('대항전',h.w,h.ws)+'</div>'+mini('토벌전 점수',h.r,CA)+mini('대항전 점수',h.w,'#5c7d93')
+      +'<table class="ht"><thead><tr><th>주차</th><th class="num">토벌전</th><th class="num">대항전</th></tr></thead><tbody>'+rows1+'</tbody></table><p class="sub" style="margin-top:8px;font-size:12px">상승률은 바로 전에 참여한 주와 비교한 값이에요. 최근 '+D.hw.length+'주까지 보여요.</p>';
+  }
+  $('dB').innerHTML=sel+out;
+  $('cmpS').onchange=function(e){openM(r,e.target.value===''?null:+e.target.value)};
+  if($('dlg').hidden){$('dlg').hidden=false;document.body.style.overflow='hidden';$('dX').focus()}}
 function closeM(){$('dlg').hidden=true;document.body.style.overflow=''}
 $('rows').onclick=function(e){var b=e.target.closest('.nmb');if(b)openM(D.rows[+b.getAttribute('data-i')])};
 $('dX').onclick=closeM;$('dlg').onclick=function(e){if(e.target===$('dlg'))closeM()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dlg').hidden)closeM()});
