@@ -18,7 +18,7 @@ body{position:relative}
 .ht td,.ht th{font-size:13px}.ht small{display:inline;margin-left:4px;font-size:11px}
 .cmpsel{display:flex;align-items:center;gap:8px;margin:0 0 12px}.cmpsel span{font-size:13px;color:var(--mute);white-space:nowrap}.cmpsel select{flex:1;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink)}
 .cmpt{margin-bottom:8px}.cmpt th{color:var(--ink);font-size:13px;font-weight:700}.cmpt td{vertical-align:top}.cmpt td.win{font-weight:800}
-.num.ct{text-align:center}.gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
+.num.ct,th.ct,td.ct{text-align:center}.gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
 .charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
 .gsum{display:grid;gap:10px}.gr{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:8px 10px;background:var(--bg)}
@@ -63,7 +63,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <div class="card"><h2>개인 점수</h2><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
     <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
     <input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색">
-    <table><thead><tr><th class="num">#</th><th>길드원</th><th class="num hide-m">전투력</th><th class="num ct">토벌전</th><th class="num ct">대항전</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <table><thead><tr><th class="num">#</th><th class="ct">길드원</th><th class="num hide-m">전투력</th><th class="num ct">토벌전</th><th class="num ct">대항전</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="foot" id="foot"></p>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
 </div>
@@ -102,7 +102,7 @@ function render(){
   $('flow').innerHTML='<h2>이번 주 길드원 변동</h2>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
   var k=st.s,q=st.q.trim().toLowerCase(),list=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!q||r.n.toLowerCase().indexOf(q)>=0)});
   var rk=list.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),out=list.filter(function(r){return r[k]==null});
-  function row(r,i,isOut){var c=D.colors[r.g]||{};return '<tr class="'+(isOut?'out':'')+'" style="box-shadow:inset 4px 0 0 '+c.bar+'"><td class="num">'+(isOut?'–':i+1)+'</td><td>'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+tag(r.g)+'<small>'+esc(r.j||'')+'</small></td><td class="num hide-m">'+esc(r.pS)+'</td><td class="num ct">'+(r.r==null?'미참여':esc(r.rS))+'</td><td class="num ct">'+(r.w==null?'미참여':esc(r.wS))+'</td></tr>'}
+  function row(r,i,isOut){var c=D.colors[r.g]||{};return '<tr class="'+(isOut?'out':'')+'" style="box-shadow:inset 4px 0 0 '+c.bar+'"><td class="num">'+(isOut?'–':i+1)+'</td><td class="ct">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+tag(r.g)+'<small>'+esc(r.j||'')+'</small></td><td class="num hide-m">'+esc(r.pS)+'</td><td class="num ct">'+(r.r==null?'미참여':esc(r.rS))+'</td><td class="num ct">'+(r.w==null?'미참여':esc(r.wS))+'</td></tr>'}
   $('rows').innerHTML=rk.map(function(r,i){return row(r,i,false)}).join('')+(out.length?'<tr class="sep"><td colspan="5">순위 외 · 미참여 '+out.length+'명</td></tr>'+out.map(function(r){return row(r,0,true)}).join(''):'')+(list.length?'':'<tr><td colspan="5" class="sub">해당하는 길드원이 없어요.</td></tr>')}
 $('gsel').onclick=function(e){var b=e.target.closest('button');if(b){st.g=b.getAttribute('data-g');render()}};
 $('ssel').onclick=function(e){var b=e.target.closest('button');if(b){st.s=b.getAttribute('data-s');render()}};
