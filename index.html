@@ -58,6 +58,8 @@ td small{display:block;color:var(--mute);font-size:12px}
 .charts svg{width:100%;height:auto;display:block}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 .flow p{margin:4px 0}.flow b{display:inline-block;min-width:74px;font-size:13px;color:#fff;border-radius:10px;padding:1px 8px;margin-right:6px;text-align:center}
+.fr{display:flex;gap:8px;margin-bottom:10px}.fr input[type=search]{margin-bottom:0;flex:1 1 110px;min-width:96px}
+#jsel{font:inherit;font-size:16px;flex:0 1 auto;max-width:58%;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink)}#jsel.on{border-color:var(--ink);font-weight:700}
 input[type=search]{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink);margin-bottom:10px}
 tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;color:var(--ink)}
 .medal{font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;background:#e2b23a;color:#3a2f25}
@@ -75,14 +77,14 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <div class="card flow" id="flow"></div>
   <div class="card"><div class="ph"><h2>개인 점수</h2><div class="glg" id="glg"></div></div><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
     <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
-    <input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색">
+    <div class="fr"><input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색"><select id="jsel" aria-label="직업 필터"></select></div>
     <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
   <p class="foot" id="foot"></p>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
 </div>
 <script>
 function run(D){
-var st={g:'all',s:'r',q:''};
+var st={g:'all',s:'r',q:'',j:''};
 function $(i){return document.getElementById(i)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:'+c.tint+';color:'+c.text+'">'+esc(g)+'</span>'}
@@ -115,7 +117,7 @@ function render(){
   var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
   function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
   $('flow').innerHTML='<h2>이번 주 길드원 변동</h2>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
-  var k=st.s,q=st.q.trim().toLowerCase(),list=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!q||r.n.toLowerCase().indexOf(q)>=0)});
+  var k=st.s,q=st.q.trim().toLowerCase(),list=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!st.j||r.j===st.j)&&(!q||r.n.toLowerCase().indexOf(q)>=0)});
   var rk=list.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),out=list.filter(function(r){return r[k]==null});
   function v(val,txt,on){return '<span class="mv'+(on?' on':'')+'">'+(val==null?'<i class="na">미참여</i>':esc(txt))+'</span>'}
   function row(r,i,isOut){var c=D.colors[r.g]||{};return '<div class="mr'+(isOut?' out':'')+'" style="--gb:'+c.bar+'"><span class="rk'+(!isOut&&i<3?' t'+(i+1):'')+'">'+(isOut?'–':i+1)+'</span><span class="mn">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+(r.j?'<small>'+esc(r.j)+'</small>':'')+'</span>'+v(r.p==null&&r.pS==='–'?null:1,r.pS,k==='p')+v(r.r,r.rS,k==='r')+v(r.w,r.wS,k==='w')+'</div>'}
@@ -178,6 +180,9 @@ function closeM(){$('dlg').hidden=true;document.body.style.overflow=''}
 $('rows').onclick=function(e){var b=e.target.closest('.nmb');if(b)openM(D.rows[+b.getAttribute('data-i')])};
 $('dX').onclick=closeM;$('dlg').onclick=function(e){if(e.target===$('dlg'))closeM()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dlg').hidden)closeM()});
 $('q').oninput=function(e){st.q=e.target.value;render()};
+(function(){var cnt={};D.rows.forEach(function(r){if(r.j)cnt[r.j]=(cnt[r.j]||0)+1});
+  $('jsel').innerHTML='<option value="">전체 직업</option>'+Object.keys(cnt).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(j){return '<option value="'+esc(j)+'">'+esc(j)+' ('+cnt[j]+'명)</option>'}).join('');
+  $('jsel').onchange=function(e){st.j=e.target.value;e.target.classList.toggle('on',!!st.j);render()}})();
 render()}
 (function(){var Rt=document.documentElement,bs=[].slice.call(document.querySelectorAll('.thmset button'));function paint(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===Rt.dataset.theme))})}paint();
 bs.forEach(function(b){b.onclick=function(){Rt.dataset.theme=b.getAttribute('data-t');try{localStorage.setItem('theme',Rt.dataset.theme)}catch(e){}paint()}})})();
