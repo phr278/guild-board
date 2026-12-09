@@ -28,6 +28,9 @@ body{position:relative}
 .mr.out .mn b,.mr.out .nmb,.mr.out .mv{color:var(--mute)}.msep{background:var(--soft);font-weight:700;font-size:13px;padding:7px 12px;border-top:1px solid var(--line)}
 @media(min-width:600px){.mv{font-size:14px}.mv.on{font-size:15px}.mn b,.mn .nmb{font-size:16px}}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.ph h2{margin-bottom:10px}.glg{display:flex;gap:4px 10px;flex-wrap:wrap;justify-content:flex-end;font-size:12px;color:var(--mute);margin-top:3px}.glg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.glg i{display:inline-block;width:4px;height:14px;border-radius:2px}
+.gsum{display:grid;gap:8px}.gcol{border:1px solid var(--line);border-top-width:5px;border-radius:10px;background:var(--bg);padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.gt b{display:block;font-size:16px;line-height:1.2}.gt span{font-size:12px;color:var(--mute)}
+.gb{background:var(--card);border-radius:8px;padding:6px 4px}.gb small{display:block;color:var(--mute);font-size:11px}.gb strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gb strong .ch{font-size:10px;margin-left:2px}.gb em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
 .charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -106,8 +109,9 @@ function render(){
   [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
   [].forEach.call($('ssel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===st.s)});
   var gs=D.gsum.filter(function(r){return st.g==='all'||r.g===st.g});
-  function rc(lbl,v,pv,sum){return '<div><small>'+lbl+'</small><strong>'+(v?v+'위':'–')+ch(v,pv)+'</strong>'+(sum!=null?'<em>'+esc(sum)+'</em>':'')+'</div>'}
-  $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<div class="gr" style="border-left-color:'+c.bar+'"><div class="gh"><b class="gn" style="--gt:'+c.text+';--gb:'+c.bar+'">'+esc(r.g)+'</b><span>참여 '+r.p+'/'+r.n+'명</span></div><div class="gc">'+rc('토벌전',r.rk.raid,r.pv.raid,r.raidS)+rc('대항전',r.rk.war,r.pv.war,r.warS)+rc('수련장',r.rk.train,r.pv.train,null)+'</div></div>'}).join('');
+  function rc(lbl,v,pv,sum){return '<div class="gb"><small>'+lbl+'</small><strong>'+(v?v+'위':'–')+ch(v,pv)+'</strong>'+(sum!=null?'<em>'+esc(sum)+'</em>':'')+'</div>'}
+  $('gsum').style.gridTemplateColumns='repeat('+gs.length+',minmax(0,1fr))';
+  $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<div class="gcol" style="border-top-color:'+c.bar+'"><div class="gt"><b class="gn" style="--gt:'+c.text+';--gb:'+c.bar+'">'+esc(r.g)+'</b><span>참여 '+r.p+'/'+r.n+'</span></div>'+rc('토벌전',r.rk.raid,r.pv.raid,r.raidS)+rc('대항전',r.rk.war,r.pv.war,r.warS)+rc('수련장',r.rk.train,r.pv.train,null)+'</div>'}).join('');
   var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
   function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
   $('flow').innerHTML='<h2>이번 주 길드원 변동</h2>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
