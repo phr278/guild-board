@@ -27,6 +27,7 @@ body{position:relative}
 .mv{text-align:center;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}.mv.on{font-weight:800;font-size:14px}.mv .na{font-style:normal;color:var(--mute);font-size:12px}
 .mr.out .mn b,.mr.out .nmb,.mr.out .mv{color:var(--mute)}.msep{background:var(--soft);font-weight:700;font-size:13px;padding:7px 12px;border-top:1px solid var(--line)}
 @media(min-width:600px){.mv{font-size:14px}.mv.on{font-size:15px}.mn b,.mn .nmb{font-size:16px}}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.ph h2{margin-bottom:10px}.glg{display:flex;gap:4px 10px;flex-wrap:wrap;justify-content:flex-end;font-size:12px;color:var(--mute);margin-top:3px}.glg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.glg i{display:inline-block;width:4px;height:14px;border-radius:2px}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
 .charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -69,7 +70,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
   <div class="charts" id="charts"></div>
   <div class="card flow" id="flow"></div>
-  <div class="card"><h2>개인 점수</h2><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
+  <div class="card"><div class="ph"><h2>개인 점수</h2><div class="glg" id="glg"></div></div><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
     <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
     <input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색">
     <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
@@ -85,6 +86,7 @@ function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:
 function ch(v,p){if(!v||!p)return '';var d=p-v;return d>0?'<span class="ch up">▲'+d+'</span>':d<0?'<span class="ch dn">▼'+(-d)+'</span>':''}
 $('hero').style.backgroundImage='url(bg.jpg)';$('app').hidden=false;$('msg').hidden=true;document.title=D.title+' '+D.when.split(' (')[0];
 $('ttl').textContent=D.title;$('sub').textContent=D.when;$('foot').textContent=D.updated+' 기준 · 운영진이 매주 업데이트해요';
+$('glg').innerHTML=D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('');
 $('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체':esc(g))+'</button>'}).join('');
 function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals=[];
   D.guilds.forEach(function(g){(c.series[g]||[]).forEach(function(v){if(v)vals.push(v)})});
@@ -112,7 +114,7 @@ function render(){
   var k=st.s,q=st.q.trim().toLowerCase(),list=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!q||r.n.toLowerCase().indexOf(q)>=0)});
   var rk=list.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),out=list.filter(function(r){return r[k]==null});
   function v(val,txt,on){return '<span class="mv'+(on?' on':'')+'">'+(val==null?'<i class="na">미참여</i>':esc(txt))+'</span>'}
-  function row(r,i,isOut){var c=D.colors[r.g]||{};return '<div class="mr'+(isOut?' out':'')+'" style="--gb:'+c.bar+'"><span class="rk'+(!isOut&&i<3?' t'+(i+1):'')+'">'+(isOut?'–':i+1)+'</span><span class="mn">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+'<small>'+tag(r.g)+(r.j?' '+esc(r.j):'')+'</small></span>'+v(r.p==null&&r.pS==='–'?null:1,r.pS,k==='p')+v(r.r,r.rS,k==='r')+v(r.w,r.wS,k==='w')+'</div>'}
+  function row(r,i,isOut){var c=D.colors[r.g]||{};return '<div class="mr'+(isOut?' out':'')+'" style="--gb:'+c.bar+'"><span class="rk'+(!isOut&&i<3?' t'+(i+1):'')+'">'+(isOut?'–':i+1)+'</span><span class="mn">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+(r.j?'<small>'+esc(r.j)+'</small>':'')+'</span>'+v(r.p==null&&r.pS==='–'?null:1,r.pS,k==='p')+v(r.r,r.rS,k==='r')+v(r.w,r.wS,k==='w')+'</div>'}
   [].forEach.call($('mhead').querySelectorAll('[data-k]'),function(e){e.className=e.getAttribute('data-k')===k?'on':''});
   $('rows').innerHTML=rk.map(function(r,i){return row(r,i,false)}).join('')+(out.length?'<div class="msep">순위 외 · 미참여 '+out.length+'명</div>'+out.map(function(r){return row(r,0,true)}).join(''):'')+(list.length?'':'<p class="sub" style="padding:10px">해당하는 길드원이 없어요.</p>')}
 $('gsel').onclick=function(e){var b=e.target.closest('button');if(b){st.g=b.getAttribute('data-g');render()}};
