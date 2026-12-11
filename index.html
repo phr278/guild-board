@@ -32,6 +32,20 @@ body{position:relative}
 .gt b{display:block;font-size:16px;line-height:1.2}.gt span{font-size:12px;color:var(--mute)}
 .gb{background:var(--card);border-radius:8px;padding:6px 4px}.gb small{display:block;color:var(--mute);font-size:11px}.gb strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gb strong .ch{font-size:10px;margin-left:2px}.gb em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
 .rkc{display:flex;flex-direction:column;align-items:center;gap:1px}.dr{font-size:10px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.03em}.dr.up{color:var(--up)}.dr.dn{color:var(--dn)}.dr.eq{color:var(--mute)}.dr.nw{color:#d08a1a;font-size:8.5px}
+.vtabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:4px 0 14px}.vtabs button{font:inherit;font-size:16px;font-weight:700;flex:1;max-width:200px;padding:10px 6px;border:0;background:none;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}.vtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#9c6b45}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.hstats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.hstats span{display:block;font-size:12px;color:var(--mute)}.hstats b{font-size:18px;white-space:nowrap}
+@media(max-width:600px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hgrid .card{margin:0}.hgrid .wide{grid-column:1/-1}@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}.hgrid+.card{margin-top:14px}
+.hfig{position:relative;height:240px}.hfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hfig .emp{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:0 10px}
+.hfig svg text{fill:var(--mute);font-size:11px}.hfig svg .gl{stroke:var(--line)}.hfig svg .vl{fill:var(--ink);font-weight:700}
+#hGrp{height:320px}#hGrp .dseg{cursor:pointer;transition:opacity .15s}#hGrp:has(.dseg.on) .dseg:not(.on){opacity:.35}
+.dlab{position:absolute;cursor:pointer;border:2px solid var(--c);border-radius:11px;background:color-mix(in srgb,var(--card) 88%,var(--c));box-shadow:0 0 12px color-mix(in srgb,var(--c) 35%,transparent);padding:4px 7px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}.dlab.on{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:1px}
+.dlab span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);white-space:nowrap}.dlab i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.dlab b{font-size:19px;font-weight:800;text-align:center;color:var(--ink)}.dlab b small{font-size:12px;margin-left:1px}@media(min-width:480px){.dlab span{font-size:14px}.dlab b{font-size:26px}}
+.glist{margin-top:10px;border:2px solid var(--c);border-radius:12px;overflow:hidden}.glh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in srgb,var(--card) 85%,var(--c))}.glh b{display:flex;align-items:center;gap:6px;font-size:15px}.glh i{width:10px;height:10px;border-radius:50%;background:var(--c)}.glh span{color:var(--mute);font-size:12px;flex:1}
+.glx{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.glr{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);box-shadow:inset 4px 0 0 var(--gb);font-size:14px}.glr:nth-child(odd){background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.gli{color:var(--mute);text-align:center}.glr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glj{color:var(--mute);font-size:12.5px;white-space:nowrap}.glp{font-weight:700;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.jl{margin-top:6px}.jl i{border-radius:3px}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}
 .charts svg .gl{stroke:var(--line)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -72,14 +86,27 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 <p class="load" id="msg">결과를 불러오는 중…</p>
 <div class="wrap" id="app" hidden>
   <h1 id="ttl"></h1><p class="sub" id="sub"></p>
+  <nav class="vtabs" role="tablist"><button type="button" role="tab" data-v="home">길드 현황</button><button type="button" role="tab" data-v="rank">점수 랭킹</button></nav>
   <div class="seg" id="gsel"></div>
+  <section id="vHome">
   <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
+  <div class="hstats" id="hStats"></div>
   <div class="charts" id="charts"></div>
+  <div class="hgrid">
+    <div class="card"><h2 id="hTrendT">최근 3주 총 전투력</h2><div class="hfig" id="hTrend"></div></div>
+    <div class="card"><h2>길드원 전투력 분포</h2><div class="hfig" id="hPow"></div></div>
+    <div class="card wide"><h2>길드원 레벨 분포</h2><div class="hfig" id="hLv"></div></div>
+    <div class="card"><h2>직업군 분포</h2><div class="hfig" id="hGrp"></div><p class="sub" style="margin:4px 0 0;text-align:center;font-size:12px">직업군을 누르면 길드원 목록이 나와요.</p><div id="hGrpList"></div></div>
+    <div class="card"><h2>직업 분포</h2><div class="hfig" id="hJob"></div><div class="lg jl" id="hJobLg"></div></div>
+  </div>
   <div class="card flow" id="flow"></div>
+  </section>
+  <section id="vRank" hidden>
   <div class="card"><div class="ph"><h2>개인 점수</h2><div class="glg" id="glg"></div></div><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
     <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
     <div class="fr"><input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색"><select id="jsel" aria-label="직업 필터"></select></div>
     <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
+  </section>
   <p class="foot" id="foot"></p>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
 </div>
@@ -108,6 +135,76 @@ function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals
     pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1])s+='<text x="'+q[0]+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" class="vl" fill="#3a2f25" text-anchor="middle">'+q[2]+'</text>'})});
   return o+s+'</svg><div class="lg">'+D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
 $('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');
+function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:1))+U[k][1]}return String(Math.round(n))}
+function mS(n){var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(n>=U[k][0]){var x=n/U[k][0];return x.toFixed(x>=100?0:x>=10?1:2)+U[k][1]}return String(Math.round(n))}
+var GH={전사:22,마법사:205,궁수:100,도적:265,해적:330,기타:35};function pal(g,i){return 'hsl('+GH[g]+' 70% '+Math.max(58,84-(i||0)*9)+'%)'}function palS(g){return 'hsl('+GH[g]+' 45% 45%)'}
+var HF={};function hFig(id,fn){var el=$(id);HF[id]=fn;if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(function(){if(HF[id])HF[id]()});el._ro.observe(el)}fn()}
+function emptyFig(el,t){el.innerHTML='<div class="emp">'+esc(t)+'</div>'}
+function axisY(max,H,T,B,W,L,f,n){var o='';for(var k=0;k<=n;k++){var v=max*k/n,y=T+(1-v/max)*(H-T-B);o+='<line class="gl" x1="'+L+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(f(v))+'</text>'}return o}
+function barFig(id,items,col,emptyT){var el=$(id);hFig(id,function(){var W=el.clientWidth,H=el.clientHeight;if(!W)return;if(!items.some(function(x){return x.v})){emptyFig(el,emptyT);return}
+  var L=30,T=18,B=34,max=Math.max.apply(0,items.map(function(x){return x.v}))*1.18,bw=(W-L-6)/items.length,o=axisY(max,H,T,B,W,L,function(v){return String(Math.round(v))},4),every=Math.ceil(items.length/(W/44));
+  items.forEach(function(x,i){var hh=x.v/max*(H-T-B),X=L+i*bw+bw*.15,w=bw*.7;o+='<rect x="'+X+'" y="'+(H-B-hh)+'" width="'+w+'" height="'+hh+'" rx="3" fill="'+col+'"><title>'+esc(String(x.l).replace('|',' '))+' '+x.v+'명</title></rect>';if(x.v&&bw>14)o+='<text class="vl" x="'+(X+w/2)+'" y="'+(H-B-hh-5)+'" text-anchor="middle">'+x.v+'</text>';if(i%every===0){var pp=String(x.l).split('|');o+='<text x="'+(X+w/2)+'" y="'+(H-(pp.length>1?17:12))+'" text-anchor="middle" style="font-size:10px">'+pp.map(function(t,k){return '<tspan x="'+(X+w/2)+'" dy="'+(k?12:0)+'">'+esc(t)+'</tspan>'}).join('')+'</text>'}});
+  el.innerHTML='<svg role="img">'+o+'</svg>'})}
+var grpSel=null;
+function homeExtra(){var ms=(D.mem||[]).filter(function(m){return st.g==='all'||m.g===st.g}),pw=ms.map(function(m){return m.p}).filter(function(v){return v>0}),lv=ms.map(function(m){return m.lv}).filter(function(v){return v>0});
+  if(!D.mem){[].forEach.call(document.querySelectorAll('#hStats,.hgrid'),function(e){e.hidden=true});return}
+  function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+  $('hStats').innerHTML=[['길드원',ms.length+'명'],['평균 전투력',pw.length?fS(avg(pw)):'–'],['최고 전투력',pw.length?fS(Math.max.apply(0,pw)):'–'],['평균 레벨',lv.length?avg(lv).toFixed(1):'–']].map(function(a){return '<div><span>'+a[0]+'</span><b>'+esc(a[1])+'</b></div>'}).join('');
+  // 3주 총 전투력
+  var tp=D.tp,gsl=st.g==='all'?D.guilds:[st.g],pts3=tp.labels.map(function(l,i){var t=0,n=0;gsl.forEach(function(g){t+=(tp.s[g]||[])[i]||0;n+=(tp.n[g]||[])[i]||0});return{l:l,s:t,n:n}});
+  $('hTrendT').textContent='최근 3주 총 전투력'+(st.g==='all'?'':' · '+st.g);
+  var el=$('hTrend');hFig('hTrend',function(){var W=el.clientWidth,H=el.clientHeight;if(!W)return;var pp=pts3.filter(function(p){return p.n});if(!pp.length){emptyFig(el,'기록이 없어요.');return}
+    var L=52,T=26,B=32,R2=24,lo=Math.min.apply(0,pp.map(function(p){return p.s})),hi=Math.max.apply(0,pp.map(function(p){return p.s})),pd=(hi-lo)*.15||hi*.1,y0=Math.max(0,lo-pd),y1=hi+pd;
+    function X(i){return L+(i/(pts3.length-1))*(W-L-R2)}function Y(v){return T+(1-(v-y0)/(y1-y0))*(H-T-B)}var o='';
+    for(var k=0;k<=4;k++){var v=y0+(y1-y0)*k/4,y=Y(v);o+='<line class="gl" x1="'+L+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(fS(v))+'</text>'}
+    pts3.forEach(function(p,i){o+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(p.l)+'</text>'});
+    var pl=pts3.map(function(p,i){return p.n?[X(i),Y(p.s)]:null}).filter(Boolean);if(pl.length>1)o+='<polyline points="'+pl.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="#c9568f" stroke-width="2.5"/>';
+    pts3.forEach(function(p,i){if(p.n)o+='<circle cx="'+X(i)+'" cy="'+Y(p.s)+'" r="5" fill="#c9568f" stroke="var(--card)"/><text class="vl" x="'+X(i)+'" y="'+(Y(p.s)-11)+'" text-anchor="middle">'+esc(fS(p.s))+'</text>'});
+    el.innerHTML='<svg role="img" aria-label="최근 3주 총 전투력">'+o+'</svg>'});
+  var PB=[['5천조|미만',0,5e15],['5천조|~1경',5e15,1e16],['1~5경',1e16,5e16],['5~10경',5e16,1e17],['10~15경',1e17,1.5e17],['15~20경',1.5e17,2e17],['20경+',2e17,Infinity]];
+  barFig('hPow',PB.map(function(b){return{l:b[0],v:pw.filter(function(x){return x>=b[1]&&x<b[2]}).length}}),'#efc29c','전투력 정보가 없어요.');
+  var lmin=lv.length?Math.min.apply(0,lv):0,lmax=lv.length?Math.max.apply(0,lv):-1,lvs=[];for(var q=lmin;q<=lmax;q++)lvs.push(q);
+  barFig('hLv',lvs.map(function(L){return{l:String(L),v:lv.filter(function(x){return x===L}).length}}),'#aebbe4','레벨 정보가 아직 없어요.');
+  // 직업군
+  var byG={};ms.forEach(function(m){var g=m.gr||'기타',j=m.j||'미입력';byG[g]=byG[g]||{};byG[g][j]=(byG[g][j]||0)+1});
+  var GS=(D.gn||['전사','마법사','궁수','도적','해적']).concat(byG['기타']?['기타']:[]);if(grpSel&&!byG[grpSel])grpSel=null;
+  var DC={전사:['#ffc27a','#ff8a2b'],마법사:['#a9dcff','#2f8cff'],궁수:['#b6f27a','#4fc21e'],도적:['#d9b4ff','#9a5cf0'],해적:['#ffa8d0','#f0559a'],기타:['#ffe27a','#f2b705']};
+  var ge=$('hGrp');hFig('hGrp',function(){var W=ge.clientWidth,H=ge.clientHeight;if(!W)return;var parts=GS.map(function(g){var v=0;for(var j in byG[g]||{})v+=byG[g][j];return{g:g,v:v}}).filter(function(p){return p.v});if(!parts.length){emptyFig(ge,'직업 정보가 없어요.');return}
+    var tot=parts.reduce(function(a,p){return a+p.v},0),mob=W<480,bw=mob?62:96,bh=mob?46:58,cx=W/2,cy=H/2,r=Math.min(mob?W/2-bw-12:W*.2,H*.36),ri=r*.6,gap=parts.length>1?.012:0;
+    function P(rr,a){return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]}var uid='dg'+Math.random().toString(36).slice(2,7);
+    var defs='<filter id="'+uid+'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="'+(mob?4:6)+'" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="'+uid+'num" x1="0" x2="1"><stop offset="0" stop-color="#b57bff"/><stop offset="1" stop-color="#5ab8ff"/></linearGradient>';
+    var seg='',a0=-Math.PI/2,lab=[];
+    parts.forEach(function(p,k){var c=DC[p.g]||DC['기타'],a1=a0+p.v/tot*Math.PI*2,s0=a0+gap,s1=Math.max(s0+.002,a1-gap),lg=s1-s0>Math.PI?1:0,A=P(r,s0),B2=P(r,s1),C=P(ri,s1),E=P(ri,s0);
+      defs+='<linearGradient id="'+uid+'g'+k+'" gradientUnits="userSpaceOnUse" x1="'+A[0]+'" y1="'+A[1]+'" x2="'+C[0]+'" y2="'+C[1]+'"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient>';
+      seg+=p.v===tot?'<circle data-g="'+esc(p.g)+'" class="dseg'+(grpSel===p.g?' on':'')+'" cx="'+cx+'" cy="'+cy+'" r="'+((r+ri)/2)+'" fill="none" stroke="url(#'+uid+'g'+k+')" stroke-width="'+(r-ri)+'"/>'
+        :'<path data-g="'+esc(p.g)+'" class="dseg'+(grpSel===p.g?' on':'')+'" d="M'+A[0]+','+A[1]+'A'+r+','+r+' 0 '+lg+' 1 '+B2[0]+','+B2[1]+'L'+C[0]+','+C[1]+'A'+ri+','+ri+' 0 '+lg+' 0 '+E[0]+','+E[1]+'Z" fill="url(#'+uid+'g'+k+')"/>';
+      var am=(a0+a1)/2;lab.push({p:p,c:c,am:am,right:Math.cos(am)>=0,y:cy+(r+bh*.55)*Math.sin(am)});a0=a1});
+    [true,false].forEach(function(side){var L2=lab.filter(function(l){return l.right===side}).sort(function(a,b){return a.y-b.y}),mn=bh/2+4,mx=H-bh/2-4;
+      L2.forEach(function(l,i){l.y=Math.max(mn,Math.min(mx,l.y));if(i&&l.y<L2[i-1].y+bh+8)l.y=L2[i-1].y+bh+8});
+      for(var i=L2.length-1;i>=0;i--){if(L2[i].y>mx)L2[i].y=mx;if(i<L2.length-1&&L2[i].y>L2[i+1].y-bh-8)L2[i].y=L2[i+1].y-bh-8}});
+    var lines='',boxes='';
+    lab.forEach(function(l){var a=P(r+2,l.am),bx=l.right?Math.min(W-bw-4,cx+r+(mob?8:34)):Math.max(4,cx-r-(mob?8:34)-bw),ex=l.right?bx:bx+bw,mxp=l.right?Math.max(a[0]+8,ex-12):Math.min(a[0]-8,ex+12),col=l.c[1];
+      lines+='<polyline points="'+a[0]+','+a[1]+' '+mxp+','+l.y+' '+ex+','+l.y+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="var(--card)" stroke="'+col+'" stroke-width="2"/>';
+      boxes+='<div role="button" tabindex="0" data-g="'+esc(l.p.g)+'" aria-pressed="'+(grpSel===l.p.g)+'" class="dlab'+(grpSel===l.p.g?' on':'')+'" style="left:'+bx+'px;top:'+(l.y-bh/2)+'px;width:'+bw+'px;height:'+bh+'px;--c:'+col+'"><span><i></i>'+esc(l.p.g)+'</span><b>'+l.p.v+'<small>명</small></b></div>'});
+    var cf=mob?28:36;
+    var center='<circle cx="'+cx+'" cy="'+cy+'" r="'+(ri-2)+'" fill="var(--card)" stroke="var(--line)"/><text x="'+cx+'" y="'+(cy-cf*.3)+'" text-anchor="middle" style="fill:var(--mute);font-size:'+(mob?11:14)+'px">총 인원</text><text x="'+cx+'" y="'+(cy+cf*.65)+'" text-anchor="middle" style="font-size:'+cf+'px;font-weight:800;fill:url(#'+uid+'num)">'+tot+'<tspan style="font-size:'+(cf*.5)+'px">명</tspan></text>';
+    ge.innerHTML='<svg role="img" aria-label="직업군 분포"><defs>'+defs+'</defs><g filter="url(#'+uid+'gl)">'+seg+'</g>'+center+lines+'</svg>'+boxes});
+  (function(){var el=$('hGrpList');if(!grpSel){el.innerHTML='';return}var g=grpSel,cc=(DC[g]||DC['기타'])[1],L3=ms.filter(function(m){return (m.gr||'기타')===g}).sort(function(a,b){return (b.p||0)-(a.p||0)});
+    el.innerHTML='<div class="glist" style="--c:'+cc+'"><div class="glh"><b><i></i>'+esc(g)+' '+L3.length+'명</b><span>전투력순</span><button type="button" class="glx" aria-label="목록 닫기">×</button></div>'+L3.map(function(m,i){return '<div class="glr" style="--gb:'+((D.colors[m.g]||{}).bar||'#ccc')+'"><span class="gli">'+(i+1)+'</span><b>'+esc(m.n)+'</b><span class="glj">'+esc(m.j||'미입력')+'</span><span class="glp">'+(m.p?esc(mS(m.p)):'–')+'</span></div>'}).join('')+'</div>';
+    el.querySelector('.glx').onclick=function(){grpSel=null;homeExtra()}})();
+  function pick(g){grpSel=grpSel===g?null:g;homeExtra();if(grpSel)$('hGrpList').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  ge.onclick=function(e){var t=e.target.closest('[data-g]');if(t)pick(t.getAttribute('data-g'))};ge.onkeydown=function(e){var t=e.target.closest('.dlab');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.getAttribute('data-g'))}};
+  // 직업 분포
+  var je=$('hJob');hFig('hJob',function(){var W=je.clientWidth,H=je.clientHeight;if(!W)return;var cols=GS.map(function(g){return{g:g,st:Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]})}}),tot=cols.map(function(c){return c.st.reduce(function(a,s2){return a+s2[1]},0)});
+    if(!tot.some(Boolean)){emptyFig(je,'직업 정보가 없어요.');return}
+    var L=30,T=16,B=30,max=Math.max.apply(0,tot)*1.15,bw=(W-L-8)/cols.length,o=axisY(max,H,T,B,W,L,function(v){return String(Math.round(v))},4);
+    cols.forEach(function(c,i){var x=L+i*bw+bw*.18,w=bw*.64,y=H-B;c.st.forEach(function(s2,k){var hh=s2[1]/max*(H-T-B);y-=hh;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+pal(c.g,k)+'" stroke="'+palS(c.g)+'" stroke-width="1"><title>'+esc(s2[0])+' '+s2[1]+'명</title></rect>';if(hh>16)o+='<text class="vl" x="'+(x+w/2)+'" y="'+(y+hh/2+4)+'" text-anchor="middle">'+s2[1]+'</text>'});
+      o+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(c.g)+'</text>'});
+    je.innerHTML='<svg role="img" aria-label="직업 분포">'+o+'</svg>'});
+  $('hJobLg').innerHTML=GS.map(function(g){return Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]}).map(function(s2,k){return '<span><i style="background:'+pal(g,k)+';border:1px solid '+palS(g)+'"></i>'+esc(s2[0])+' '+s2[1]+'</span>'}).join('')}).join('')}
+var view=location.hash==='#rank'?'rank':'home';
+function setView(v){view=v;$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='rank'?'#rank':location.pathname+location.search)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
+[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
 function render(){
   [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
   [].forEach.call($('ssel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===st.s)});
@@ -117,7 +214,8 @@ function render(){
   $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<div class="gcol" style="border-top-color:'+c.bar+'"><div class="gt"><b class="gn" style="--gt:'+c.text+';--gb:'+c.bar+'">'+esc(r.g)+'</b><span>참여 '+r.p+'/'+r.n+'</span></div>'+rc('토벌전',r.rk.raid,r.pv.raid,r.raidS)+rc('대항전',r.rk.war,r.pv.war,r.warS)+rc('수련장',r.rk.train,r.pv.train,null)+'</div>'}).join('');
   var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
   function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
-  $('flow').innerHTML='<h2>이번 주 길드원 변동</h2>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
+  $('flow').innerHTML='<div class="ph"><h2>길드원 변동</h2><span class="sub" style="font-size:12px;margin-top:4px">'+esc(f.range||'')+'</span></div>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
+  if(view==='home')homeExtra();
   var k=st.s,q=st.q.trim().toLowerCase(),base=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!st.j||r.j===st.j)}),qf=function(r){return !q||r.n.toLowerCase().indexOf(q)>=0},list=base.filter(qf);
   var rkAll=base.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),rk=rkAll.filter(qf),out=list.filter(function(r){return r[k]==null});
   var PR=null,hn=D.hw?D.hw.length:0;if(k!=='p'&&hn>1){var pi=hn-2;PR=new Map();base.filter(function(r){return r.h&&r.h[k][pi]!=null}).sort(function(a,b){return b.h[k][pi]-a.h[k][pi]}).forEach(function(r,i){PR.set(r,i+1)})}
@@ -192,7 +290,7 @@ window.addEventListener('resize',fitNames);
 (function(){var cnt={};D.rows.forEach(function(r){if(r.j)cnt[r.j]=(cnt[r.j]||0)+1});
   $('jsel').innerHTML='<option value="">전체 직업</option>'+Object.keys(cnt).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(j){return '<option value="'+esc(j)+'">'+esc(j)+' ('+cnt[j]+'명)</option>'}).join('');
   $('jsel').onchange=function(e){st.j=e.target.value;e.target.classList.toggle('on',!!st.j);render()}})();
-render()}
+render();setView(view)}
 (function(){var Rt=document.documentElement,bs=[].slice.call(document.querySelectorAll('.thmset button'));function paint(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===Rt.dataset.theme))})}paint();
 bs.forEach(function(b){b.onclick=function(){Rt.dataset.theme=b.getAttribute('data-t');try{localStorage.setItem('theme',Rt.dataset.theme)}catch(e){}paint()}})})();
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(run).catch(function(){document.getElementById('msg').textContent='결과를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'});
