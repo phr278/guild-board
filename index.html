@@ -122,7 +122,7 @@ $('hero').style.backgroundImage='url(bg.jpg)';$('app').hidden=false;$('msg').hid
 $('ttl').textContent=D.title;$('sub').textContent=D.when;$('foot').textContent=D.updated+' 기준 · 운영진이 매주 업데이트해요';
 $('glg').innerHTML=D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('');
 $('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체':esc(g))+'</button>'}).join('');
-function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals=[];
+function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals=[],GSH=st.g==='all'?D.guilds:D.guilds.filter(function(g){return g===st.g});
   D.guilds.forEach(function(g){(c.series[g]||[]).forEach(function(v){if(v)vals.push(v)})});
   var o='<div class="card"><h2>'+ttl+'</h2>';if(!vals.length)return o+'<p class="sub">기록이 없어요.</p></div>';
   var lo=Math.max(1,Math.min.apply(0,vals)),hi=Math.max.apply(0,vals),pd=Math.max(1,Math.ceil((hi-lo)*.15)),y0=Math.max(1,lo-pd),y1=hi+pd,n=c.labels.length;
@@ -130,12 +130,12 @@ function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ttl+'">';
   for(var k=0;k<=3;k++){var v=Math.round(y0+(y1-y0)*k/3),y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="gl" stroke="#e2d6c2" stroke-dasharray="3 4"/><text class="ax" x="'+(L-6)+'" y="'+(y+4)+'" font-size="10" fill="#76685a" text-anchor="end">'+v+'위</text>'}
   c.labels.forEach(function(l,i){var p=l.split(' ');s+='<text class="ax" x="'+X(i)+'" y="'+(H-20)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[0])+'</text><text class="ax" x="'+X(i)+'" y="'+(H-8)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[1]||'')+'</text>'});
-  D.guilds.forEach(function(g){var col=D.colors[g].bar,pts=(c.series[g]||[]).map(function(v,i){return v?[X(i),Y(v),v]:null}),seg=[];
+  GSH.forEach(function(g){var col=D.colors[g].bar,pts=(c.series[g]||[]).map(function(v,i){return v?[X(i),Y(v),v]:null}),seg=[];
     function fl(){if(seg.length>1)s+='<polyline points="'+seg.map(function(q){return q[0]+','+q[1]}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.2"/>';seg=[]}
     pts.forEach(function(q){q?seg.push(q):fl()});fl();
     pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1])s+='<text x="'+q[0]+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" class="vl" fill="#3a2f25" text-anchor="middle">'+q[2]+'</text>'})});
-  return o+s+'</svg><div class="lg">'+D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
-$('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');
+  return o+s+'</svg><div class="lg">'+GSH.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
+function drawCharts(){$('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');}
 function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:1))+U[k][1]}return String(Math.round(n))}
 function mS(n){var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(n>=U[k][0]){var x=n/U[k][0];return x.toFixed(x>=100?0:x>=10?1:2)+U[k][1]}return String(Math.round(n))}
 var GH={전사:22,마법사:205,궁수:100,도적:265,해적:330,기타:35};function pal(g,i){return 'hsl('+GH[g]+' 70% '+Math.max(58,84-(i||0)*9)+'%)'}function palS(g){return 'hsl('+GH[g]+' 45% 45%)'}
@@ -216,7 +216,7 @@ function render(){
   var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
   function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
   $('flow').innerHTML='<div class="ph"><h2>길드원 변동</h2><span class="sub" style="font-size:12px;margin-top:4px">'+esc(f.range||'')+'</span></div>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
-  if(view==='home')homeExtra();
+  drawCharts();if(view==='home')homeExtra();
   var k=st.s,q=st.q.trim().toLowerCase(),base=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!st.j||r.j===st.j)}),qf=function(r){return !q||r.n.toLowerCase().indexOf(q)>=0},list=base.filter(qf);
   var rkAll=base.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),rk=rkAll.filter(qf),out=list.filter(function(r){return r[k]==null});
   var PR=null,hn=D.hw?D.hw.length:0;if(k!=='p'&&hn>1){var pi=hn-2;PR=new Map();base.filter(function(r){return r.h&&r.h[k][pi]!=null}).sort(function(a,b){return b.h[k][pi]-a.h[k][pi]}).forEach(function(r,i){PR.set(r,i+1)})}
