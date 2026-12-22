@@ -47,6 +47,21 @@ body{position:relative}
 .glr{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);box-shadow:inset 4px 0 0 var(--gb);font-size:14px}.glr:nth-child(odd){background:color-mix(in srgb,var(--soft) 45%,transparent)}
 .gli{color:var(--mute);text-align:center}.glr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glj{color:var(--mute);font-size:12.5px;white-space:nowrap}.glp{font-weight:700;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
 .jl{margin-top:6px}.jl i{border-radius:3px}
+.cverdict{font-weight:700;min-height:1.5em;margin:4px 0 12px}
+.ctw{overflow-x:auto}.ctbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:320px}.ctbl col{width:auto}
+.ctbl th,.ctbl td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:top;text-align:center}.ctbl thead th{font-size:13px;color:var(--mute);font-weight:700;background:var(--soft)}
+.ctbl thead th:first-child{border-radius:10px 0 0 0}.ctbl thead th:last-child{border-radius:0 10px 0 0}.ctbl thead .ca{color:#b0532f}.ctbl thead .cb{color:#4f78a8}
+.ctbl tbody th,.ctbl tfoot th{font-size:13px;text-align:left;font-weight:700;padding-top:18px;word-break:keep-all}.ctbl th:first-child{width:22%}.ctbl th:last-child,.ctbl td:last-child{width:22%}
+.ctbl input{width:100%;box-sizing:border-box;min-height:42px;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.ctbl small{display:block;text-align:right;font-size:11.5px;color:var(--mute);min-height:1.3em;margin-top:2px;overflow-wrap:anywhere}
+.ctbl .cd{font-weight:700;font-size:14px;padding-top:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cd.pa{color:#b0532f}.cd.pb{color:#4f78a8}
+.ctbl tfoot th,.ctbl tfoot td{border-bottom:0;background:color-mix(in srgb,var(--soft) 70%,transparent)}.ctbl tfoot output{display:block;font:400 20px/1.25 Jua,"Noto Sans KR",sans-serif;padding-top:8px;overflow-wrap:anywhere}.ctbl tfoot td:nth-child(2) output{color:#b0532f}.ctbl tfoot td:nth-child(3) output{color:#4f78a8}.ctbl tfoot .cd{font-size:15px}@media(max-width:520px){.ctbl{min-width:0}.ctbl th,.ctbl td{padding:7px 2px}.ctbl th:first-child{width:17%}.ctbl th:last-child,.ctbl td:last-child{width:21%}.ctbl input{font-size:15px;padding:6px 5px;min-height:40px}.ctbl .cd{font-size:12px;letter-spacing:-.02em}.ctbl tbody th,.ctbl tfoot th{font-size:12px}.ctbl thead th{font-size:12px}.ctbl tfoot output{font-size:17px}.ctbl tfoot .cd{font-size:13px}}.ctwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.cbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}.cbox h3{margin:0;font:400 19px/1.2 Jua,"Noto Sans KR",sans-serif}
+.cbox output{display:block;font:400 clamp(30px,8vw,40px)/1.15 Jua,"Noto Sans KR",sans-serif;color:#b0532f;overflow-wrap:anywhere;margin:4px 0 8px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 10px;align-items:center;margin-top:8px}.crow small{grid-column:1/-1;text-align:right;font-size:13px;color:var(--mute);min-height:1.4em}
+.ctwo input,.cfoot input{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}.cfoot label{flex:1 1 150px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+#vCalc .ghost{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}#vCalc .card h2{margin-top:0}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}.hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/0)}
 .charts svg .gl{stroke:var(--line)}.charts svg tspan.up{fill:var(--up)}.charts svg tspan.dn{fill:var(--dn)}.charts svg tspan.eq{fill:var(--mute)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -87,7 +102,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 <p class="load" id="msg">결과를 불러오는 중…</p>
 <div class="wrap" id="app" hidden>
   <h1 id="ttl"></h1><p class="sub" id="sub"></p>
-  <nav class="vtabs" role="tablist"><button type="button" role="tab" data-v="home">길드 현황</button><button type="button" role="tab" data-v="rank">점수 랭킹</button></nav>
+  <nav class="vtabs" role="tablist"><button type="button" role="tab" data-v="home">길드 현황</button><button type="button" role="tab" data-v="rank">점수 랭킹</button><button type="button" role="tab" data-v="calc">계산기</button></nav>
   <div class="seg" id="gsel"></div>
   <section id="vHome">
   <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
@@ -108,6 +123,25 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
     <div class="fr"><input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색"><select id="jsel" aria-label="직업 필터"></select></div>
     <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
   </section>
+  <section id="vCalc" hidden>
+  <div class="card">
+    <h2>공격력 환산 계산기</h2>
+    <p class="note">공격력, 주스탯, 데미지 증폭을 공격력으로 바꿔 더해요. A·B 장비 옵션을 나란히 넣으면 항목별 차이와 어느 쪽이 더 높은지 알려 줘요. 입력한 값은 이 기기에만 저장돼요.</p>
+    <p class="cverdict" id="cVerdict" aria-live="polite"></p>
+    <div class="ctw"><table class="ctbl">
+      <thead><tr><th scope="col">항목</th><th scope="col" class="ca">A 장비 옵션</th><th scope="col" class="cb">B 장비 옵션</th><th scope="col">차이<br><small style="display:inline;font-weight:400">A−B</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공격력</th><td><input id="cAtkA" inputmode="decimal" placeholder="0" aria-label="A 장비 공격력"><small id="cAtkAr"></small></td><td><input id="cAtkB" inputmode="decimal" placeholder="0" aria-label="B 장비 공격력"><small id="cAtkBr"></small></td><td class="cd" id="cAtkD"></td></tr>
+        <tr><th scope="row">주스탯</th><td><input id="cStatA" inputmode="decimal" placeholder="0" aria-label="A 장비 주스탯"><small id="cStatAr"></small></td><td><input id="cStatB" inputmode="decimal" placeholder="0" aria-label="B 장비 주스탯"><small id="cStatBr"></small></td><td class="cd" id="cStatD"></td></tr>
+        <tr><th scope="row">데미지 증폭 (%)</th><td><input id="cAmpA" inputmode="decimal" placeholder="0" aria-label="A 장비 데미지 증폭 (%)"><small id="cAmpAr"></small></td><td><input id="cAmpB" inputmode="decimal" placeholder="0" aria-label="B 장비 데미지 증폭 (%)"><small id="cAmpBr"></small></td><td class="cd" id="cAmpD"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">환산 공격력</th><td><output id="cSumA">0</output></td><td><output id="cSumB">0</output></td><td class="cd" id="cSumD"></td></tr></tfoot>
+    </table></div>
+    <div class="cfoot"><label>주스탯 1당 공격력<input id="cKStat" inputmode="decimal" value="18.5"></label>
+      <label>데미지 증폭 1%당 공격력<input id="cKAmp" inputmode="decimal" value="4500"></label>
+      <button class="ghost" id="cReset" type="button">수치 지우기</button></div>
+  </div>
+</section>
   <p class="foot" id="foot"></p>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
 </div>
@@ -136,6 +170,21 @@ function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals
     pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1]){var pv=i===pts.length-1&&i>0&&pts[i-1]?pts[i-1][2]:null,d=pv?pv-q[2]:null;s+='<text x="'+(d==null?q[0]:q[0]-7)+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" class="vl" fill="#3a2f25" text-anchor="middle">'+q[2]+(d==null?'':'<tspan dx="1.5" font-size="7.5" class="'+(d>0?'up':d<0?'dn':'eq')+'">('+(d>0?'▲'+d:d<0?'▼'+(-d):'–')+')</tspan>')+'</text>'}})});
   return o+s+'</svg><div class="lg">'+GSH.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
 function drawCharts(){$('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');}
+{const ci=['cAtkA','cStatA','cAmpA','cAtkB','cStatB','cAmpB','cKStat','cKAmp'],CK='atk-calc',E=i=>document.getElementById(i);
+  const map={cAtkA:'atkA',cStatA:'statA',cAmpA:'ampA',cAtkB:'atkB',cStatB:'statB',cAmpB:'ampB',cKStat:'kStat',cKAmp:'kAmp'};
+  const nv=i=>{const n=Number(E(i).value.replace(/[,%\s]/g,''));return Number.isFinite(n)?n:null},cf=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+  const calc=()=>{const k={Atk:1,Stat:nv('cKStat'),Amp:nv('cKAmp')},t={};let bad=false;
+    for(const s2 of['A','B']){t[s2]=0;for(const x of['Atk','Stat','Amp']){const v=nv('c'+x+s2),ok=v!==null&&k[x]!==null,o=E('c'+x+s2+'r');
+      if(!ok){bad=true;o.textContent='숫자만 입력해 주세요';continue}t[s2]+=v*k[x];o.textContent=x==='Atk'||!v?'':`= ${cf(v*k[x])}`}E('cSum'+s2).textContent=cf(t[s2])}
+    const dd=(el,a,b)=>{if(a==null||b==null){el.textContent='';el.className='cd';return}const d=Math.round((a-b)*100)/100;el.textContent=d?(d>0?'+':'−')+cf(Math.abs(d)):'0';el.className='cd '+(d>0?'pa':d<0?'pb':'')};
+    for(const x of['Atk','Stat','Amp']){const a=nv('c'+x+'A'),b=nv('c'+x+'B');dd(E('c'+x+'D'),a!=null&&k[x]!=null?a*k[x]:null,b!=null&&k[x]!=null?b*k[x]:null)}
+    dd(E('cSumD'),t.A,t.B);
+    const d=Math.round((t.A-t.B)*100)/100;
+    E('cVerdict').textContent=bad?'숫자가 아닌 칸이 있어요.':!t.A&&!t.B?'수치를 넣으면 공격력으로 합산해요.':!t.A||!t.B?'다른 쪽도 채우면 둘을 비교해요.':d?`${d>0?'A':'B'} 장비가 공격력 ${cf(Math.abs(d))}만큼 더 높아요.`:'A와 B 장비가 같아요.'};
+  const save=()=>{try{localStorage.setItem(CK,JSON.stringify(Object.fromEntries(ci.map(i=>[map[i],E(i).value]))))}catch{}};
+  try{const o=JSON.parse(localStorage.getItem(CK))||{};for(const i of ci)if(typeof o[map[i]]==='string')E(i).value=o[map[i]]}catch{}
+  E('vCalc').addEventListener('input',()=>{calc();save()});
+  E('cReset').onclick=()=>{ci.slice(0,6).forEach(i=>E(i).value='');calc();save()};calc()}
 function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:1))+U[k][1]}return String(Math.round(n))}
 function mS(n){var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(n>=U[k][0]){var x=n/U[k][0];return x.toFixed(x>=100?0:x>=10?1:2)+U[k][1]}return String(Math.round(n))}
 var GH={전사:22,마법사:205,궁수:100,도적:265,해적:330,기타:35};function pal(g,i){return 'hsl('+GH[g]+' 70% '+Math.max(58,84-(i||0)*9)+'%)'}function palS(g){return 'hsl('+GH[g]+' 45% 45%)'}
@@ -203,8 +252,8 @@ function homeExtra(){var ms=(D.mem||[]).filter(function(m){return st.g==='all'||
       o+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(c.g)+'</text>'});
     je.innerHTML='<svg role="img" aria-label="직업 분포">'+o+'</svg>'});
   $('hJobLg').innerHTML=GS.map(function(g){return Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]}).map(function(s2,k){return '<span><i style="background:'+pal(g,k)+';border:1px solid '+palS(g)+'"></i>'+esc(s2[0])+' '+s2[1]+'</span>'}).join('')}).join('')}
-var view=location.hash==='#rank'?'rank':'home';
-function setView(v){view=v;$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='rank'?'#rank':location.pathname+location.search)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
+var view=location.hash==='#rank'?'rank':location.hash==='#calc'?'calc':'home';
+function setView(v){view=v;$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';$('vCalc').hidden=v!=='calc';$('gsel').style.display=v==='calc'?'none':'';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
 [].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
 function render(){
   [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
