@@ -62,6 +62,18 @@ body{position:relative}
 .ctwo input,.cfoot input{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .cfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}.cfoot label{flex:1 1 150px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
 #vCalc .ghost{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}#vCalc .card h2{margin-top:0}
+#cBish .ctbl tfoot .cd{font-size:12px}@media(max-width:520px){#cBish .ctbl tfoot output{font-size:16px}#cBish .ctbl .cd,#cBish .ctbl tfoot .cd{font-size:10.5px;white-space:nowrap}}#cBish .ctbl input{-moz-appearance:textfield;appearance:textfield}#cBish .ctbl input::-webkit-inner-spin-button{display:none}
+.cseg{display:flex;gap:6px;margin:0 0 12px}.cseg button{font:inherit;font-weight:700;min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}.cseg button[aria-pressed=true]{background:#9c6b45;border-color:#9c6b45;color:#fffbf3}
+#cBish .card,#cAtk .card{margin-bottom:14px}
+.bab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.bab fieldset{border:1.5px solid var(--line);margin:0;padding:12px;border-radius:12px;background:var(--soft);display:grid;gap:8px}.bab fieldset.win{border-color:#e0a23a;background:color-mix(in srgb,#e0a23a 14%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,#e0a23a 35%,transparent)}
+.bab legend{float:left;font-weight:700;padding:0;font-size:14px}.bab output{font-size:22px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bab select{padding:0 4px!important;font-size:14.5px!important;letter-spacing:-.02em}.bab select,.bab input,.bst input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.bsay{font-size:18px;font-weight:800;line-height:1.4;margin:4px 0 2px;word-break:keep-all}
+.brank{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.brank div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.brank u{display:block;text-decoration:none;background:var(--soft);border-radius:4px;margin-top:4px;overflow:hidden}.brank i{display:block;height:12px;border-radius:0 4px 4px 0;background:#5c7d93}.brank li:first-child i{background:#e0a23a}
+.bst{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}.bst label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}.bst input{font-weight:400}
+.berr{color:#c2473a;font-weight:700;min-height:0;margin:0 0 8px}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}.hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/0)}
 .charts svg .gl{stroke:var(--line)}.charts svg tspan.up{fill:var(--up)}.charts svg tspan.dn{fill:var(--dn)}.charts svg tspan.eq{fill:var(--mute)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -71,7 +83,10 @@ body{position:relative}
 .gc small{display:block;color:var(--mute);font-size:11px}.gc strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gc em{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere;word-break:keep-all}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.hero{height:clamp(150px,34vw,300px);background:var(--bg) center 40%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero i{position:absolute;inset:0;background:center 40%/cover no-repeat;opacity:0;transition:opacity .45s ease}.hero i.on{opacity:1}
+.hero i[data-h=home]{background-image:url(bg.jpg)}.hero i[data-h=rank]{background-image:url(bg2.jpg),url(bg.jpg)}.hero i[data-h=calc]{background-image:url(bg4.jpg),url(bg.jpg)}
+@media(prefers-reduced-motion:reduce){.hero i{transition:none}}
+.hero{height:clamp(150px,34vw,300px);background:var(--bg);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 14px 40px}
 h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:-10px 0 4px;word-break:keep-all}
 .sub{color:var(--mute);margin:0 0 14px;font-size:14px}
@@ -98,7 +113,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:20px}.gs th,.gs td{white-space:nowrap}.load{padding:60px 0;text-align:center;color:var(--mute)}
 </style>
 <div class="thmset" role="group" aria-label="화면 색"><button type="button" data-t="light" aria-label="베이지 화면" title="베이지"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button type="button" data-t="dark" aria-label="블랙 화면" title="블랙"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button></div>
-<div class="hero" id="hero"></div>
+<div class="hero" id="hero" aria-hidden="true"><i data-h="home"></i><i data-h="rank"></i><i data-h="calc"></i></div>
 <p class="load" id="msg">결과를 불러오는 중…</p>
 <div class="wrap" id="app" hidden>
   <h1 id="ttl"></h1><p class="sub" id="sub"></p>
@@ -124,6 +139,42 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
     <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
   </section>
   <section id="vCalc" hidden>
+<div class="cseg" role="group" aria-label="계산기 고르기"><button type="button" data-c="bish" aria-pressed="true">주문서</button><button type="button" data-c="atk" aria-pressed="false">공격력 환산</button></div>
+<div id="cBish">
+  <div class="card">
+    <h2>주문서 계산기</h2>
+    <p class="note">주문서마다 오르는 공격력, 주스탯, 데미지 증폭을 넣으면 셋을 합친 최종 피해 상승률로 비교해요. 없는 옵션은 비워 두세요. 아래 ‘내 스탯’을 내 캐릭터 숫자로 맞춰야 정확해요.</p>
+    <div class="ctw"><table class="ctbl">
+      <thead><tr><th scope="col">옵션</th><th scope="col" class="ca">A 주문서</th><th scope="col" class="cb">B 주문서</th><th scope="col">차이<br><small style="display:inline;font-weight:400">A−B</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공격력</th><td><input id="baA" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="A 주문서 공격력"><small id="baAr"></small></td><td><input id="baB" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="B 주문서 공격력"><small id="baBr"></small></td><td class="cd" id="baD"></td></tr>
+        <tr><th scope="row">주스탯</th><td><input id="biA" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="A 주문서 주스탯"><small id="biAr"></small></td><td><input id="biB" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="B 주문서 주스탯"><small id="biBr"></small></td><td class="cd" id="biD"></td></tr>
+        <tr><th scope="row">데미지 증폭 (%)</th><td><input id="bdA" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="A 주문서 데미지 증폭 (%)"><small id="bdAr"></small></td><td><input id="bdB" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="B 주문서 데미지 증폭 (%)"><small id="bdBr"></small></td><td class="cd" id="bdD"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">최종 피해 상승</th><td><output id="bOa"></output></td><td><output id="bOb"></output></td><td class="cd" id="bOd"></td></tr></tfoot>
+    </table></div>
+    <p class="bsay" id="bSay" aria-live="polite" aria-atomic="true" style="margin-top:14px"></p><p class="note" id="bEq"></p>
+    <button class="ghost" id="bClr" type="button">주문서 수치 지우기</button>
+  </div>
+  <div class="card"><h2>옵션 하나씩 순위</h2><p class="note">자주 나오는 수치를 하나씩만 올렸을 때의 최종 피해 상승률이에요.</p><ol class="brank" id="bRank"></ol></div>
+  <div class="card"><h2>내 스탯</h2><p class="note">스탯이 오르면 게임 스탯창 숫자로 고쳐 주세요. 이 기기에만 저장돼요.</p>
+    <div class="bst">
+      <label>주스탯 + 수치<input id="bSi" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>주스탯 % 수치<input id="bSp" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>공격력 + 수치<input id="bSf" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>스탯 비례 데미지 %<input id="bSs" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>데미지 증폭 % (추정값)<input id="bSd" type="number" inputmode="decimal" min="0" step="any"></label>
+    </div>
+    <p class="berr" id="bEr" aria-live="polite"></p><button class="ghost" id="bRe" type="button">처음 스탯으로 되돌리기</button>
+    <div class="note" style="margin-top:12px;display:grid;gap:6px">
+      <p style="margin:0">데미지 증폭 124.4%는 상승률 표에서 거꾸로 계산한 값이에요. 게임에 보이는 숫자로 바꾸면 더 정확해요.</p>
+      <p style="margin:0">계산식: 주스탯 1은 공격력 1과 스탯 비례 데미지 0.01%p를 올리고, 공격력·스탯 비례 데미지·데미지 증폭은 서로 곱해진다고 봤어요.</p>
+      <p style="margin:0">주문서 성공 확률과 비용은 들어 있지 않아요.</p>
+    </div>
+  </div>
+</div>
+<div id="cAtk" hidden>
+
   <div class="card">
     <h2>공격력 환산 계산기</h2>
     <p class="note">공격력, 주스탯, 데미지 증폭을 공격력으로 바꿔 더해요. A·B 장비 옵션을 나란히 넣으면 항목별 차이와 어느 쪽이 더 높은지 알려 줘요. 입력한 값은 이 기기에만 저장돼요.</p>
@@ -141,6 +192,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
       <label>데미지 증폭 1%당 공격력<input id="cKAmp" inputmode="decimal" value="4500"></label>
       <button class="ghost" id="cReset" type="button">수치 지우기</button></div>
   </div>
+</div>
 </section>
   <p class="foot" id="foot"></p>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
@@ -152,7 +204,7 @@ function $(i){return document.getElementById(i)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:'+c.tint+';color:'+c.text+'">'+esc(g)+'</span>'}
 function ch(v,p){if(!v||!p)return '';var d=p-v;return d>0?'<span class="ch up">▲'+d+'</span>':d<0?'<span class="ch dn">▼'+(-d)+'</span>':''}
-$('hero').style.backgroundImage='url(bg.jpg)';$('app').hidden=false;$('msg').hidden=true;document.title=D.title+' '+D.when.split(' (')[0];
+$('app').hidden=false;$('msg').hidden=true;document.title=D.title+' '+D.when.split(' (')[0];
 $('ttl').textContent=D.title;$('sub').textContent=D.when;$('foot').textContent=D.updated+' 기준 · 운영진이 매주 업데이트해요';
 $('glg').innerHTML=D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('');
 $('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체':esc(g))+'</button>'}).join('');
@@ -185,6 +237,35 @@ function drawCharts(){$('charts').innerHTML=chart('raid','토벌전 순위 변�
   try{const o=JSON.parse(localStorage.getItem(CK))||{};for(const i of ci)if(typeof o[map[i]]==='string')E(i).value=o[map[i]]}catch{}
   E('vCalc').addEventListener('input',()=>{calc();save()});
   E('cReset').onclick=()=>{ci.slice(0,6).forEach(i=>E(i).value='');calc();save()};calc()}
+{const $b=i=>document.getElementById(i),T={i:'주스탯(INT)',p:'INT %',d:'데미지 증폭 %',a:'공격력'};
+  const D={bSi:'76158',bSp:'338.1',bSf:'1690234',bSs:'3338.4',bSd:'124.4'},K='bishop-scroll-calc',S=Object.keys(D),O=['baA','biA','bdA','baB','biB','bdB'],ids=[...O,...S];
+  const MAP={baA:'aA',biA:'iA',bdA:'dA',baB:'aB',biB:'iB',bdB:'dB',bSi:'si',bSp:'sp',bSf:'sf',bSs:'ss',bSd:'sd'};
+  const LL=[['i',1000],['i',900],['i',500],['d',3],['d',2],['d',1],['a',5000],['a',2500],['a',1000]];
+  const n=i=>$b(i).value===''?NaN:+$b(i).value,f=(x,d=0)=>x.toLocaleString('ko-KR',{maximumFractionDigits:d});
+  const gain=(t,v)=>{if(t==='d')return v/(100+n('bSd'));if(t==='a')return v/n('bSf');const x=t==='i'?v*(1+n('bSp')/100):n('bSi')*v/100;return(1+x/n('bSf'))*(1+x/100/(100+n('bSs')))-1};
+  const comb=(a,i,d)=>{const x=i*(1+n('bSp')/100);return(1+(a+x)/n('bSf'))*(1+x/100/(100+n('bSs')))*(1+d/(100+n('bSd')))-1};
+  const toInt=g=>{const a=1/n('bSf'),b=1/(100*(100+n('bSs'))),p=a+b;return(-p+Math.sqrt(p*p+4*a*b*g))/(2*a*b)/(1+n('bSp')/100)};
+  const name=(t,v)=>t==='i'?`주스탯 +${f(v,2)}`:t==='a'?`공격력 +${f(v,2)}`:t==='p'?`주스탯 +${f(v,2)}%`:`데미지 증폭 +${f(v,2)}%`,pc=g=>'+'+(g*100).toFixed(3)+'%';
+  const draw=()=>{const ok=S.every(i=>n(i)>=0)&&n('bSf')>0;$b('bEr').textContent=ok?'':'내 스탯 칸을 모두 채워 주세요. 공격력은 0보다 커야 해요.';
+    const ov=i=>$b(i).validity.badInput?NaN:$b(i).value===''?0:+$b(i).value,V={A:{},B:{}};let good=true;
+    for(const x of'AB')for(const t of'aid'){const v=ov('b'+t+x);V[x][t]=v;if(!(v>=0))good=false;$b('b'+t+x+'r').textContent=!(v>=0)?'0 이상 숫자':ok&&v?pc(gain(t,v)):''}
+    const df=(el,d)=>{const z=d==null||Math.abs(d)<5e-6;el.textContent=d==null?'':z?'0':(d>0?'+':'−')+(Math.abs(d)*100).toFixed(3)+'%p';el.className='cd '+(z?'':d>0?'pa':'pb')};
+    const any=x=>V[x].a+V[x].i+V[x].d>0,go=ok&&good;
+    for(const t of'aid')df($b('b'+t+'D'),go&&(V.A[t]||V.B[t])?gain(t,V.A[t])-gain(t,V.B[t]):null);
+    if(go){const a=comb(V.A.a,V.A.i,V.A.d),b=comb(V.B.a,V.B.i,V.B.d),both=any('A')&&any('B');$b('bOa').textContent=any('A')?pc(a):'–';$b('bOb').textContent=any('B')?pc(b):'–';df($b('bOd'),both?a-b:null);
+      if(both){const r=Math.max(a,b)/Math.min(a,b);$b('bSay').textContent=r<1.0005?'두 주문서의 효율이 같아요':`${a>b?'A':'B'} 주문서가 ${f((r-1)*100,1)}% 더 효율적이에요`;$b('bEq').textContent=`주스탯으로 바꾸면 A는 약 ${f(toInt(a))}, B는 약 ${f(toInt(b))}이에요.`}
+      else{$b('bSay').textContent=any('A')||any('B')?'다른 주문서도 채우면 비교해요':'A·B 주문서의 수치를 넣어 주세요';$b('bEq').textContent=''}}
+    else{$b('bOa').textContent=$b('bOb').textContent='–';df($b('bOd'),null);$b('bSay').textContent=ok?'주문서 수치를 확인해 주세요':'아래 내 스탯을 확인해 주세요';$b('bEq').textContent=''}
+    if(ok){const q=LL.map(([t,v])=>[name(t,v),gain(t,v)]).sort((x,y)=>y[1]-x[1]);$b('bRank').innerHTML=q.map(([m,g])=>`<li><div><span>${m}</span><b>${pc(g)}</b></div><u><i style="width:${g/q[0][1]*100}%"></i></u></li>`).join('')}else $b('bRank').innerHTML=''};
+  const put=o=>{for(const i of ids)if(typeof o?.[MAP[i]]==='string')$b(i).value=o[MAP[i]]};
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(ids.map(i=>[MAP[i],$b(i).value]))))}catch{}};
+  for(const i of ids)$b(i).addEventListener('input',()=>{draw();save()});
+  $b('bRe').onclick=()=>{for(const i of S)$b(i).value=D[i];draw();save()};
+  $b('bClr').onclick=()=>{for(const i of O)$b(i).value='';draw();save()};
+  for(const i of S)$b(i).value=D[i];try{put(JSON.parse(localStorage.getItem(K)))}catch{};draw();
+  let cv='bish';try{cv=localStorage.getItem('calc-view')==='atk'?'atk':'bish'}catch{}
+  const show=v=>{cv=v;$b('cBish').hidden=v!=='bish';$b('cAtk').hidden=v!=='atk';document.querySelectorAll('.cseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===v)));try{localStorage.setItem('calc-view',v)}catch{}};
+  document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>show(b.dataset.c));show(cv)}
 function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:1))+U[k][1]}return String(Math.round(n))}
 function mS(n){var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(n>=U[k][0]){var x=n/U[k][0];return x.toFixed(x>=100?0:x>=10?1:2)+U[k][1]}return String(Math.round(n))}
 var GH={전사:22,마법사:205,궁수:100,도적:265,해적:330,기타:35};function pal(g,i){return 'hsl('+GH[g]+' 70% '+Math.max(58,84-(i||0)*9)+'%)'}function palS(g){return 'hsl('+GH[g]+' 45% 45%)'}
@@ -253,7 +334,7 @@ function homeExtra(){var ms=(D.mem||[]).filter(function(m){return st.g==='all'||
     je.innerHTML='<svg role="img" aria-label="직업 분포">'+o+'</svg>'});
   $('hJobLg').innerHTML=GS.map(function(g){return Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]}).map(function(s2,k){return '<span><i style="background:'+pal(g,k)+';border:1px solid '+palS(g)+'"></i>'+esc(s2[0])+' '+s2[1]+'</span>'}).join('')}).join('')}
 var view=location.hash==='#rank'?'rank':location.hash==='#calc'?'calc':'home';
-function setView(v){view=v;$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';$('vCalc').hidden=v!=='calc';$('gsel').style.display=v==='calc'?'none':'';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
+function setView(v){view=v;[].forEach.call(document.querySelectorAll('.hero i'),function(e){e.className=e.getAttribute('data-h')===v?'on':''});$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';$('vCalc').hidden=v!=='calc';$('gsel').style.display=v==='calc'?'none':'';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
 [].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
 function render(){
   [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
