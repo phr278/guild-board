@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "vercel-public",
+  "rewrites": [
+    { "source": "/", "destination": "https://jayyyyyho.github.io/uppibbo-guild-board/index.html" },
+    { "source": "/:path*", "destination": "https://jayyyyyho.github.io/uppibbo-guild-board/:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "0" }] }
+  ]
+}
